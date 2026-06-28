@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daily Business Operations Automation Report Dashboard.">
+    <title>Business Operations Dashboard - 20260626_221041</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151d30;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-color: #2e3b52;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timestamp {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: rgba(59, 130, 246, 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Grid Layout */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .kpi-card .kpi-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-card .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .kpi-card.revenue .kpi-value {
+            color: #60a5fa;
+        }
+
+        /* Dashboard Sections */
+        .dashboard-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        /* Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .text-error {
+            color: var(--danger);
+            font-weight: 500;
+        }
+
+        .card-alert {
+            border-color: rgba(239, 68, 68, 0.3);
+            background-color: rgba(239, 68, 68, 0.05);
+            grid-column: span 2;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .card-alert {
+                grid-column: span 1;
+            }
+        }
+
+        .alert-title {
+            color: var(--danger);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="main-title">Business Operations Dashboard</h1>
+            <div class="timestamp" id="report-timestamp">Generated: 2026-06-26 22:10:43</div>
+        </header>
+
+        <!-- KPI Summary Cards -->
+        <div class="kpi-grid" id="kpi-summary-grid">
+            <div class="card kpi-card revenue" id="kpi-revenue">
+                <div class="kpi-label">Total Revenue</div>
+                <div class="kpi-value">$2,516.11</div>
+            </div>
+            <div class="card kpi-card" id="kpi-transactions">
+                <div class="kpi-label">Transactions</div>
+                <div class="kpi-value">6</div>
+            </div>
+            <div class="card kpi-card" id="kpi-units">
+                <div class="kpi-label">Items Sold</div>
+                <div class="kpi-value">15</div>
+            </div>
+            <div class="card kpi-card" id="kpi-avg-value">
+                <div class="kpi-label">Avg Transaction Value</div>
+                <div class="kpi-value">$419.35</div>
+            </div>
+        </div>
+
+        <!-- Detailed Breakdown -->
+        <div class="dashboard-sections">
+            <!-- Category Performance -->
+            <div class="card" id="category-performance-card">
+                <h2 class="section-title">Category Performance</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Revenue</th>
+                                <th>Units Sold</th>
+                                <th>Transactions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+        <tr>
+            <td>Electronics</td>
+            <td>$2,039.98</td>
+            <td>3</td>
+            <td>2</td>
+        </tr>
+        
+        <tr>
+            <td>Sports</td>
+            <td>$180.00</td>
+            <td>3</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>Clothing</td>
+            <td>$149.95</td>
+            <td>5</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>Home & Kitchen</td>
+            <td>$102.00</td>
+            <td>1</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>Books</td>
+            <td>$44.17</td>
+            <td>3</td>
+            <td>1</td>
+        </tr>
+        
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Top Customers -->
+            <div class="card" id="top-customers-card">
+                <h2 class="section-title">Top Customers (Revenue)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Total Revenue</th>
+                                <th>Transactions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+        <tr>
+            <td>CUST907</td>
+            <td>$1,140.00</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>CUST901</td>
+            <td>$944.16</td>
+            <td>2</td>
+        </tr>
+        
+        <tr>
+            <td>CUST906</td>
+            <td>$180.00</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>CUST902</td>
+            <td>$149.95</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>CUST903</td>
+            <td>$102.00</td>
+            <td>1</td>
+        </tr>
+        
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Daily Trends -->
+            <div class="card" style="grid-column: span 2;" id="daily-trends-card">
+                <h2 class="section-title">Daily Sales Trends</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Revenue</th>
+                                <th>Units Sold</th>
+                                <th>Transactions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+        <tr>
+            <td>2026-06-25</td>
+            <td>$1,229.93</td>
+            <td>10</td>
+            <td>3</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-26</td>
+            <td>$1,286.17</td>
+            <td>5</td>
+            <td>3</td>
+        </tr>
+        
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Validation Errors Segment -->
+            
+        <div class="card card-alert" id="validation-errors-section">
+            <h3 class="alert-title">⚠️ Validation Alerts (Skipped Records)</h3>
+            <p>The following records contained validation errors and were skipped to protect data integrity:</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Location</th>
+                            <th>Validation Fault</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr>
+                <td>regional_sales_north.csv</td>
+                <td>Row 5</td>
+                <td class="text-error">Invalid category 'Groceries'. Allowed: Books, Clothing, Home & Kitchen, Electronics, Sports</td>
+            </tr>
+            
+            <tr>
+                <td>regional_sales_north.csv</td>
+                <td>Row 6</td>
+                <td class="text-error">Unit price must be non-negative, got -50.0</td>
+            </tr>
+            
+            <tr>
+                <td>regional_sales_north.csv</td>
+                <td>Row 7</td>
+                <td class="text-error">customer_id cannot be empty</td>
+            </tr>
+            
+            <tr>
+                <td>regional_sales_south.json</td>
+                <td>Row 3</td>
+                <td class="text-error">Invalid date format '26-06-2026', expected YYYY-MM-DD</td>
+            </tr>
+            
+            <tr>
+                <td>regional_sales_south.json</td>
+                <td>Row 4</td>
+                <td class="text-error">Discount must be between 0.0 and 1.0, got 1.5</td>
+            </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        </div>
+        
+        <div class="footer">
+            Python Operations Automation System &bull; Active Monitoring &amp; Reporting Pipeline
+        </div>
+    </div>
+</body>
+</html>

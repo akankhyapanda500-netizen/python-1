@@ -1,0 +1,26 @@
+[2026-06-26 21:41:28] INFO [main:118] - Generated mock sales CSV at: C:\Users\Satya\Videos\py project 1\data\raw\regional_sales_north.csv
+[2026-06-26 21:41:28] INFO [main:167] - Generated mock sales JSON at: C:\Users\Satya\Videos\py project 1\data\raw\regional_sales_south.json
+[2026-06-26 21:41:29] INFO [main:173] - Generated completely malformed file at: C:\Users\Satya\Videos\py project 1\data\raw\regional_sales_west_corrupt.json
+[2026-06-26 22:10:41] INFO [main:14] - Starting Business Operations Automation pipeline pass...
+[2026-06-26 22:10:41] INFO [main:21] - Found 3 files to process.
+[2026-06-26 22:10:42] INFO [ingestion:29] - Ingested 7 raw records from CSV: regional_sales_north.csv
+[2026-06-26 22:10:42] WARNING [validation:96] - File 'regional_sales_north.csv' validation summary: 4 valid, 3 invalid rows.
+[2026-06-26 22:10:42] INFO [archiver:26] - File 'regional_sales_north.csv' successfully archived as '20260626_221042_regional_sales_north.csv'
+[2026-06-26 22:10:42] INFO [ingestion:54] - Ingested 4 raw records from JSON: regional_sales_south.json
+[2026-06-26 22:10:42] WARNING [validation:96] - File 'regional_sales_south.json' validation summary: 2 valid, 2 invalid rows.
+[2026-06-26 22:10:42] INFO [archiver:26] - File 'regional_sales_south.json' successfully archived as '20260626_221042_regional_sales_south.json'
+[2026-06-26 22:10:43] ERROR [ingestion:57] - Failed to read JSON file C:\Users\Satya\Videos\py project 1\data\raw\regional_sales_west_corrupt.json: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+[2026-06-26 22:10:43] ERROR [main:55] - Pipeline failed to process file regional_sales_west_corrupt.json: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+[2026-06-26 22:10:43] INFO [archiver:26] - File 'regional_sales_west_corrupt.json' successfully sent to error folder as '20260626_221043_regional_sales_west_corrupt.json'
+[2026-06-26 22:10:43] INFO [processor:105] - Processed 6 transactions. Total revenue calculated: $2516.11
+[2026-06-26 22:10:43] INFO [reporter:16] - Generated CSV category summary report: category_summary_20260626_221041.csv
+[2026-06-26 22:10:43] INFO [reporter:398] - Generated Premium HTML Dashboard: dashboard_20260626_221041.html
+[2026-06-26 22:10:43] INFO [main:71] - ==================================================
+[2026-06-26 22:10:43] INFO [main:72] - AUTOMATION PIPELINE RUN COMPLETED SUCCESSFULLY
+[2026-06-26 22:10:43] INFO [main:73] - Files Processed: 2
+[2026-06-26 22:10:43] INFO [main:74] - Files Failed: 1
+[2026-06-26 22:10:43] INFO [main:75] - Total Valid Transactions Processed: 6
+[2026-06-26 22:10:43] INFO [main:76] - Total Validation Anomalies Skipped: 5
+[2026-06-26 22:10:43] INFO [main:77] - CSV Report: category_summary_20260626_221041.csv
+[2026-06-26 22:10:43] INFO [main:78] - HTML Dashboard: dashboard_20260626_221041.html
+[2026-06-26 22:10:43] INFO [main:79] - ==================================================

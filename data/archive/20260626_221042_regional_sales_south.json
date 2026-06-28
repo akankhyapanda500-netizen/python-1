@@ -1,0 +1,38 @@
+[
+    {
+        "transaction_id": "TXN20001",
+        "date": "2026-06-25",
+        "customer_id": "CUST906",
+        "product_category": "Sports",
+        "quantity": 3,
+        "unit_price": 75.0,
+        "discount": 0.2
+    },
+    {
+        "transaction_id": "TXN20002",
+        "date": "2026-06-26",
+        "customer_id": "CUST907",
+        "product_category": "Electronics",
+        "quantity": 1,
+        "unit_price": 1200.0,
+        "discount": 0.05
+    },
+    {
+        "transaction_id": "TXN20003",
+        "date": "26-06-2026",
+        "customer_id": "CUST908",
+        "product_category": "Books",
+        "quantity": 2,
+        "unit_price": 19.99,
+        "discount": 0.0
+    },
+    {
+        "transaction_id": "TXN20004",
+        "date": "2026-06-26",
+        "customer_id": "CUST909",
+        "product_category": "Clothing",
+        "quantity": 1,
+        "unit_price": 45.0,
+        "discount": 1.5
+    }
+]

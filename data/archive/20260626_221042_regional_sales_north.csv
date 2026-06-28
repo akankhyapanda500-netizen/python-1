@@ -1,0 +1,8 @@
+transaction_id,date,customer_id,product_category,quantity,unit_price,discount
+TXN10001,2026-06-25,CUST901,Electronics,2,499.99,0.10
+TXN10002,2026-06-25,CUST902,Clothing,5,29.99,0.0
+TXN10003,2026-06-26,CUST903,Home & Kitchen,1,120.00,0.15
+TXN10004,2026-06-26,CUST901,Books,3,15.50,0.05
+TXN10005,2026-06-26,CUST904,Groceries,10,5.99,0.0
+TXN10006,2026-06-26,CUST905,Sports,1,-50.00,0.0
+TXN10007,2026-06-26,,Electronics,1,200.00,0.0
